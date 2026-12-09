@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>우주 연금술: 철보다 무거운 원소의 탄생 (s-과정 & r-과정)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Noto Sans KR) -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Noto Sans KR', 'sans-serif'],
+                    },
+                    colors: {
+                        cosmic: {
+                            900: '#0B0F19',
+                            800: '#151C2E',
+                            700: '#1E293B',
+                            accent: '#F59E0B',
+                            neonPink: '#EC4899',
+                            neonBlue: '#3B82F6',
+                            neonPurple: '#8B5CF6'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #0B0F19;
+            color: #E2E8F0;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        .glossary-term {
+            border-bottom: 2px dashed #F59E0B;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        .glossary-term:hover {
+            color: #F59E0B;
+            background-color: rgba(245, 158, 11, 0.15);
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        /* Keyframe animations for atomic transitions */
+        @keyframes flashDecay {
+            0% { transform: scale(0.95); box-shadow: 0 0 0px #EC4899; }
+            50% { transform: scale(1.15); box-shadow: 0 0 50px #EC4899, 0 0 80px #F59E0B; }
+            100% { transform: scale(1); box-shadow: 0 0 10px rgba(236, 72, 153, 0.3); }
+        }
+        @keyframes neutronImpact {
+            0% { transform: scale(0.95); filter: brightness(1); }
+            50% { transform: scale(1.1); filter: brightness(2); box-shadow: 0 0 40px #3B82F6; }
+            100% { transform: scale(1); filter: brightness(1); }
+        }
+        @keyframes superFlash {
+            0% { transform: scale(0.85) rotate(0deg); filter: hue-rotate(0deg); }
+            50% { transform: scale(1.2) rotate(180deg); box-shadow: 0 0 70px #8B5CF6, 0 0 100px #F59E0B; filter: hue-rotate(180deg); }
+            100% { transform: scale(1) rotate(360deg); filter: hue-rotate(360deg); }
+        }
+        @keyframes particleTransform {
+            0% { transform: scale(1); background-color: #3B82F6; }
+            50% { transform: scale(2.2); background-color: #F59E0B; box-shadow: 0 0 20px #EC4899; }
+            100% { transform: scale(1); background-color: #EF4444; }
+        }
+        .animate-flash-decay {
+            animation: flashDecay 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .animate-neutron-impact {
+            animation: neutronImpact 0.5s ease-out;
+        }
+        .animate-super-flash {
+            animation: superFlash 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .animate-particle-transform {
+            animation: particleTransform 0.8s ease-in-out forwards;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased min-h-screen flex flex-col justify-between">
+
+    <!-- Header / Navbar -->
+    <header class="sticky top-0 z-50 glass-card border-b border-slate-800 px-4 py-3">
+        <div class="max-w-6xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-amber-500 to-purple-600 flex items-center justify-center text-white text-xl font-black shadow-lg">
+                    <i class="fa-solid fa-atom"></i>
+                </div>
+                <div>
+                    <h1 class="font-black text-base sm:text-lg text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-pink-400 to-purple-400">
+                        우주 원소 생성실
+                    </h1>
+                    <p class="text-xs text-slate-400 hidden sm:block">철보다 무거운 원소의 합성 (s-과정 & r-과정)</p>
+                </div>
+            </div>
+            <nav class="flex items-center space-x-1 sm:space-x-2 text-xs sm:text-sm font-semibold">
+                <a href="#basics" class="px-2 py-1 rounded-lg hover:bg-slate-700 transition">핵심 원리</a>
+                <a href="#processes" class="px-2 py-1 rounded-lg hover:bg-slate-700 transition">단계 비교</a>
+                <a href="#simulator" class="px-2 py-1 rounded-lg bg-amber-500/20 text-amber-300 border border-amber-500/30 hover:bg-amber-500/30 transition">실험실</a>
+                <a href="#limits" class="px-2 py-1 rounded-lg hover:bg-slate-700 transition text-amber-400">생성 한계선</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="relative py-10 px-4 max-w-6xl mx-auto text-center">
+        <div class="inline-block px-4 py-1.5 rounded-full bg-purple-900/50 border border-purple-500/30 text-purple-300 text-xs font-semibold mb-3">
+            ✨ 우주천문학 & 현대물리학 탐구 가이드
+        </div>
+        
+        <!-- Two-line Main Title with controlled font sizes to strictly prevent 3-line wrap -->
+        <h2 class="font-black tracking-tight mb-4 leading-snug max-w-4xl mx-auto">
+            <div class="text-sm sm:text-xl md:text-2xl text-slate-100 mb-1">별 내부의 한계를 넘어서는 우주 연금술</div>
+            <div class="text-base sm:text-2xl md:text-3xl text-transparent bg-clip-text bg-gradient-to-r from-amber-400 via-pink-400 to-purple-400">
+                철(Fe)보다 무거운 원소의 탄생 (s-과정 & r-과정)
+            </div>
+        </h2>
+
+        <p class="text-slate-300 max-w-2xl mx-auto text-xs sm:text-sm leading-relaxed mb-6">
+            일반적인 별은 내부 핵융합을 통해 가장 안정한 원소인 <strong>철(Fe, 원자번호 26번)</strong>까지만 합성합니다.<br>
+            우리가 사용하는 <strong class="text-amber-300">금(Au)</strong>, <strong class="text-slate-200">납(Pb)</strong>, <strong class="text-green-400">우라늄(U)</strong>은 우주 어디에서 어떻게 만들어졌는지 확인하세요.
+        </p>
+
+        <div class="flex flex-wrap justify-center gap-3 text-xs sm:text-sm">
+            <a href="#processes" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 text-white font-bold hover:opacity-90 shadow-lg shadow-purple-500/20 transition flex items-center gap-2">
+                <i class="fa-solid fa-list-check"></i> 단계별 과정 비교
+            </a>
+            <a href="#simulator" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-orange-500 text-slate-950 font-bold hover:opacity-90 shadow-lg shadow-amber-500/20 transition flex items-center gap-2">
+                <i class="fa-solid fa-flask"></i> 시뮬레이터 실행하기
+            </a>
+            <button onclick="openGlossaryModal()" class="px-5 py-2.5 rounded-xl glass-card font-semibold text-slate-200 hover:bg-slate-700 transition flex items-center gap-2">
+                <i class="fa-solid fa-book-open text-amber-400"></i> 물리학 용어집
+            </button>
+        </div>
+    </section>
+
+    <!-- Core Concepts Section -->
+    <section id="basics" class="py-8 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-6">
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-100 mb-1">📌 중원소 합성의 4가지 물리적 기틀</h3>
+            <p class="text-slate-400 text-xs sm:text-sm">철보다 무거운 원소가 합성되는 메커니즘을 이해하기 위한 기본 지식입니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            <!-- Iron Stability Card -->
+            <div class="glass-card p-5 rounded-2xl border-t-4 border-amber-500 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-400/40 flex items-center justify-center text-amber-400 text-lg font-black mb-3">
+                        Fe
+                    </div>
+                    <h4 class="text-base font-bold text-amber-400 mb-1">1. 철(Fe)의 결합 한계</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mt-2">
+                        철 원자핵은 원자핵당 결합 에너지가 우주에서 가장 높아 <strong>가장 안정적인 원자핵</strong>입니다. 따라서 철보다 무거운 원소는 별 내부 핵융합으로 에너지를 방출하며 만들어질 수 없습니다.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-700/50 text-[11px] text-slate-400">
+                    💡 일반적인 별 내부 핵융합의 종착점
+                </div>
+            </div>
+
+            <!-- Neutron Capture Card -->
+            <div class="glass-card p-5 rounded-2xl border-t-4 border-blue-500 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-blue-500/20 border border-blue-400/40 flex items-center justify-center text-blue-400 text-lg font-black mb-3">
+                        n⁰
+                    </div>
+                    <h4 class="text-base font-bold text-blue-400 mb-1">2. 중성자 포획</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mt-2">
+                        양성자는 +전하를 띠어 강력한 척력이 발생하는 반면, <span class="glossary-term" onclick="openGlossary('neutron')">중성자</span>는 <strong>전하가 0(무전하)</strong>이어서 전기적 반발 없이 원자핵 내부로 침투할 수 있습니다.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-700/50 text-[11px] text-slate-400">
+                    💡 중원소 합성을 가능케 하는 열쇠
+                </div>
+            </div>
+
+            <!-- Atomic Number Card -->
+            <div class="glass-card p-5 rounded-2xl border-t-4 border-red-500 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-red-500/20 border border-red-400/40 flex items-center justify-center text-red-400 text-lg font-black mb-3">
+                        p⁺
+                    </div>
+                    <h4 class="text-base font-bold text-red-400 mb-1">3. 양성자수와 원자번호</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mt-2">
+                        원소의 고유한 종류는 원자핵 속 <strong>양성자의 개수(원자번호)</strong>가 결정합니다. 중성자만 추가되면 동위원소가 될 뿐, 새로운 원소가 되려면 양성자수가 늘어나야 합니다.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-700/50 text-[11px] text-slate-400">
+                    💡 철(26번) ➔ 금(79번)으로의 전환 조건
+                </div>
+            </div>
+
+            <!-- Beta Decay Card -->
+            <div class="glass-card p-5 rounded-2xl border-t-4 border-purple-500 flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-purple-500/20 border border-purple-400/40 flex items-center justify-center text-purple-400 text-lg font-black mb-3">
+                        β⁻
+                    </div>
+                    <h4 class="text-base font-bold text-purple-400 mb-1">4. 베타 붕괴 (Beta Decay)</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mt-2">
+                        중성자가 과도하게 많아 불안정해진 원자핵 내부에서는 <span class="glossary-term" onclick="openGlossary('beta')">베타 붕괴</span>가 일어나 중성자가 <strong>전자(베타선)를 방출하고 양성자로 직접 전환</strong>됩니다.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-700/50 text-[11px] text-slate-400">
+                    💡 결과: 양성자수 +1 증가 (원자번호 상승)
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Placed BEFORE the Simulator as requested -->
+    <!-- s-process vs r-process Detailed Step-by-Step Comparison Section -->
+    <section id="processes" class="py-10 px-4 max-w-6xl mx-auto">
+        <div class="text-center mb-8">
+            <h3 class="text-2xl sm:text-3xl font-black text-white">🔍 s-과정과 r-과정의 단계별 비교</h3>
+            <p class="text-slate-400 text-xs sm:text-sm mt-1">중성자를 흡수하는 속도 조건에 따라 만들어지는 원소와 우주적 환경이 달라집니다.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <!-- s-process Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-amber-500 relative flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-black bg-amber-500/20 text-amber-400 border border-amber-500/30">
+                            Slow Neutron Capture
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 text-[11px] font-mono tracking-tight text-amber-300 border border-amber-500/20 flex items-center gap-1.5 shadow-inner">
+                            <i class="fa-regular fa-clock text-amber-400 text-[10px]"></i> 시간 단위: 수백 년 ~ 수천 년
+                        </span>
+                    </div>
+                    <h4 class="text-2xl font-black text-amber-400 mb-2">s-과정 (Slow Process)</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-6">
+                        주요 장소: <strong>적색거성(Red Giant)</strong> 내부<br>
+                        특징: 중성자 플럭스가 낮아, 원자핵이 중성자를 하나 포획한 뒤 <strong>다음 중성자가 오기 전에 베타 붕괴를 완료하여 안정적인 원자핵이 될 시간</strong>이 충분합니다.
+                    </p>
+
+                    <!-- Steps Timeline -->
+                    <div class="space-y-4 border-l-2 border-amber-500/30 pl-4 my-4">
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <h5 class="text-xs font-bold text-amber-300">1단계: 씨앗 원자핵 준비</h5>
+                            <p class="text-[11px] text-slate-400">별 내부에 존재하는 철-56(Fe) 등의 씨앗 원자핵 주변으로 낮은 밀도의 중성자가 유입됩니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <h5 class="text-xs font-bold text-amber-300">2단계: 단일 중성자 포획</h5>
+                            <p class="text-[11px] text-slate-400">원자핵이 중성자 1개를 흡수하여 질량수가 1 증가한 무거운 동위원소가 됩니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <h5 class="text-xs font-bold text-amber-300">3단계: 안정적 베타 붕괴</h5>
+                            <p class="text-[11px] text-slate-400">과도한 중성자가 베타 붕괴를 일으켜 양성자로 변환되면서 원자번호가 +1 상승합니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <h5 class="text-xs font-bold text-amber-300">4단계: 점진적 원자번호 상승</h5>
+                            <p class="text-[11px] text-slate-400">‘포획 ➔ 붕괴 ➔ 포획 ➔ 붕괴’ 순서가 수천 년간 규칙적으로 조용하게 계속 반복됩니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <h5 class="text-xs font-bold text-amber-300">5단계: 중원소 누적</h5>
+                            <p class="text-[11px] text-slate-400">스트론튬(Sr), 바륨(Ba), 납(Pb) 등의 무거운 안정 원소들이 순차적으로 형성됩니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                            <h5 class="text-xs font-bold text-amber-300">6단계: 최종 생성 한계선 도달</h5>
+                            <p class="text-[11px] text-slate-400">비스무트-209(Bi, 83번)에 도달하면 알파 붕괴를 일으켜 더 이상 무거운 원소로 가지 못하고 멈춥니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-700/60 bg-amber-950/20 p-3.5 rounded-xl">
+                    <div class="text-xs font-bold text-amber-300 flex items-center justify-between">
+                        <span>🎁 주요 생성 원소:</span>
+                        <span class="text-[10px] bg-amber-500/20 px-2 py-0.5 rounded border border-amber-500/30">최대 비스무트(83번)</span>
+                    </div>
+                    <p class="text-xs text-slate-300 font-semibold mt-1">스트론튬(Sr), 바륨(Ba), 납(Pb), 비스무트(Bi)</p>
+                </div>
+            </div>
+
+            <!-- r-process Card -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border-t-4 border-purple-500 relative flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+                        <span class="px-3 py-1 rounded-full text-xs font-black bg-purple-500/20 text-purple-400 border border-purple-500/30">
+                            Rapid Neutron Capture
+                        </span>
+                        <span class="px-2.5 py-1 rounded-lg bg-slate-950/80 text-[11px] font-mono tracking-tight text-purple-300 border border-purple-500/20 flex items-center gap-1.5 shadow-inner">
+                            <i class="fa-regular fa-clock text-purple-400 text-[10px]"></i> 시간 단위: 1초 이내 수십 개
+                        </span>
+                    </div>
+                    <h4 class="text-2xl font-black text-purple-400 mb-2">r-과정 (Rapid Process)</h4>
+                    <p class="text-xs text-slate-300 leading-relaxed mb-6">
+                        주요 장소: <strong>초신성 폭발(Supernova)</strong> 또는 <strong>중성자별 합병(Kilonova)</strong><br>
+                        특징: 극초고밀도의 중성자 폭풍이 발생하여, 원자핵이 <strong>베타 붕괴를 일으킬 시간조차 없이 수십 개의 중성자를 연달아 폭풍 흡수</strong>합니다.
+                    </p>
+
+                    <!-- Steps Timeline -->
+                    <div class="space-y-4 border-l-2 border-purple-500/30 pl-4 my-4">
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                            <h5 class="text-xs font-bold text-purple-300">1단계: 극초고밀도 중성자 방출</h5>
+                            <p class="text-[11px] text-slate-400">우주 대폭발로 엄청난 양의 중성자가 1초 미만의 시간에 무더기로 방출됩니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                            <h5 class="text-xs font-bold text-purple-300">2단계: 폭풍 중성자 포획</h5>
+                            <p class="text-[11px] text-slate-400">원자핵이 베타 붕괴 속도보다 훨씬 빠르게 중성자 수십 개를 연달아 포획합니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                            <h5 class="text-xs font-bold text-purple-300">3단계: 초불안정 중성자 과다핵 형성</h5>
+                            <p class="text-[11px] text-slate-400">질량수만 기하급수적으로 늘어난 지극히 불안정한 원자핵 상태가 됩니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                            <h5 class="text-xs font-bold text-purple-300">4단계: 연쇄 도미노 베타 붕괴</h5>
+                            <p class="text-[11px] text-slate-400">폭발 환경이 식으면서 중성자들이 잇따라 베타 붕괴를 일으켜 양성자수가 급상승합니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                            <h5 class="text-xs font-bold text-purple-300">5단계: 귀금속 금(Au) 및 백금 완성</h5>
+                            <p class="text-[11px] text-slate-400">단숨에 원자번호 79번인 금(Au)을 비롯한 귀중한 원소들이 우주 공간에 형성됩니다.</p>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute -left-[21px] top-0 w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                            <h5 class="text-xs font-bold text-purple-300">6단계: 방사성 초중원소 완성</h5>
+                            <p class="text-[11px] text-slate-400">우라늄-238(92번)까지 만들어지며, 이보다 더 무거운 원소들은 자발 분열로 쪼개집니다.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-4 border-t border-slate-700/60 bg-purple-950/20 p-3.5 rounded-xl">
+                    <div class="text-xs font-bold text-purple-300 flex items-center justify-between">
+                        <span>🎁 주요 생성 원소:</span>
+                        <span class="text-[10px] bg-purple-500/20 px-2 py-0.5 rounded border border-purple-500/30">최대 우라늄(92번) 및 초우라늄</span>
+                    </div>
+                    <p class="text-xs text-slate-300 font-semibold mt-1">금(Au), 백금(Pt), 토륨(Th), 우라늄(U)</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Lab / Simulator Section -->
+    <section id="simulator" class="py-10 px-4 max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-slate-700 shadow-2xl">
+            <!-- Simulator Header -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 pb-6 border-b border-slate-700">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold text-amber-400 uppercase tracking-wider">Astrophysics Interactive Engine</span>
+                        <span id="step-badge-indicator" class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 text-[10px] font-mono">
+                            STEP 1 / 6
+                        </span>
+                    </div>
+                    <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">🧪 s-과정 & r-과정 6단계 실시간 시뮬레이터</h3>
+                    <p class="text-xs sm:text-sm text-slate-400 mt-1">버튼을 눌러 중성자 포획과 베타 붕괴에 따른 원자핵의 다이내믹한 변화를 관찰하세요.</p>
+                </div>
+
+                <!-- Mode Toggle -->
+                <div class="flex bg-slate-900 p-1.5 rounded-2xl border border-slate-800 self-start md:self-auto">
+                    <button id="btn-mode-s" onclick="switchMode('s')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow">
+                        <i class="fa-solid fa-clock"></i> s-과정 (완만한 합성)
+                    </button>
+                    <button id="btn-mode-r" onclick="switchMode('r')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition flex items-center gap-2">
+                        <i class="fa-solid fa-bolt"></i> r-과정 (폭풍 흡입 합성)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Progress Bar Indicator -->
+            <div class="w-full bg-slate-900 h-2 rounded-full mb-6 overflow-hidden border border-slate-800 flex">
+                <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-amber-500 to-purple-500 transition-all duration-500" style="width: 16.66%;"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+                <!-- Visual Canvas / Nucleus Display (Left 7 cols) -->
+                <div class="lg:col-span-7 bg-slate-950 rounded-2xl p-6 border border-slate-800 relative overflow-hidden flex flex-col items-center justify-center min-h-[420px]">
+                    
+                    <!-- Background star particles effect -->
+                    <div class="absolute inset-0 opacity-20 pointer-events-none bg-[radial-gradient(#fff_1px,transparent_1px)] [background-size:16px_16px]"></div>
+
+                    <!-- Environment Badge -->
+                    <div id="env-badge" class="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-500/30">
+                        🌌 적색거성 내부 (s-과정)
+                    </div>
+
+                    <!-- Flash Notification Overlay on reaction -->
+                    <div id="reaction-toast" class="absolute top-4 right-4 opacity-0 transition-opacity duration-300 px-3 py-1 rounded-lg text-xs font-bold bg-purple-600 text-white shadow-lg pointer-events-none z-30">
+                        ⚡ 반응 진행 중
+                    </div>
+
+                    <!-- Central Nucleus Graphic Container -->
+                    <div class="relative my-6 flex items-center justify-center w-64 h-64 sm:w-72 sm:h-72">
+                        <!-- Outer Aura/Glow -->
+                        <div id="nucleus-aura" class="absolute inset-2 rounded-full bg-amber-500/10 blur-xl transition-all duration-700"></div>
+
+                        <!-- Orbit ring -->
+                        <div id="orbit-ring" class="absolute inset-0 rounded-full border border-slate-800 border-dashed animate-spin-slow"></div>
+                        
+                        <!-- Nucleus Core Group - strict overflow-hidden so ALL particle spheres fit INSIDE the circle -->
+                        <div id="nucleus-container" class="relative z-10 flex flex-wrap items-center justify-center p-4 w-48 h-48 sm:w-52 sm:h-52 rounded-full bg-gradient-to-tr from-slate-900 via-slate-800 to-indigo-950 border-2 border-slate-600 shadow-2xl overflow-hidden transition-all duration-500 content-center gap-1">
+                            <!-- Dynamic particle spheres populated via JS -->
+                        </div>
+
+                        <!-- Flying Neutron Animation Object -->
+                        <div id="flying-neutron" class="absolute hidden z-20 w-8 h-8 rounded-full bg-blue-400 border-2 border-white text-slate-950 font-black text-[10px] flex items-center justify-center shadow-lg transition-all duration-500">
+                            n⁰
+                        </div>
+
+                        <!-- Flying Electron Animation Object for Beta Decay -->
+                        <div id="flying-electron" class="absolute hidden z-30 w-7 h-7 rounded-full bg-pink-500 text-white font-bold text-[9px] flex items-center justify-center shadow-lg transition-all duration-700">
+                            e⁻
+                        </div>
+                    </div>
+
+                    <!-- Live Atom Info Card -->
+                    <div class="w-full glass-card rounded-xl p-4 flex items-center justify-between border border-slate-800">
+                        <div class="flex items-center space-x-3">
+                            <div id="atom-symbol-badge" class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 font-black text-2xl flex items-center justify-center shadow-lg transition-all duration-300">
+                                Fe
+                            </div>
+                            <div>
+                                <h4 id="atom-name" class="font-extrabold text-lg text-white">철-56 (Fe)</h4>
+                                <p id="atom-status" class="text-xs text-amber-400 font-medium">안정적인 초기 원자핵</p>
+                            </div>
+                        </div>
+                        <div class="text-right text-xs space-y-1">
+                            <div>양성자(<span class="text-red-400 font-bold">P</span>, 원자번호): <span id="count-proton" class="font-bold text-white text-sm">26</span></div>
+                            <div>중성자(<span class="text-blue-400 font-bold">N</span>): <span id="count-neutron" class="font-bold text-white text-sm">30</span></div>
+                            <div class="text-slate-400">총 질량수(<span class="text-amber-300 font-bold">A</span>): <span id="count-mass" class="font-bold text-slate-200 text-sm">56</span></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Simulation Controls & Story Log (Right 5 cols) -->
+                <div class="lg:col-span-5 flex flex-col justify-between space-y-4">
+                    <!-- Process Description Box -->
+                    <div class="bg-slate-900/80 p-4 rounded-xl border border-slate-800">
+                        <h4 id="sim-title" class="font-bold text-amber-400 text-sm flex items-center gap-2">
+                            <i class="fa-solid fa-clock"></i> s-과정 (Slow Process)
+                        </h4>
+                        <p id="sim-description" class="text-xs text-slate-300 mt-2 leading-relaxed">
+                            중성자 밀도가 낮아 원자핵이 중성자를 하나씩 천천히 포획합니다. 다음 중성자가 들어오기 전 베타 붕괴가 먼저 일어날 시간이 충분합니다.
+                        </p>
+                    </div>
+
+                    <!-- Interactive Control Buttons -->
+                    <div class="space-y-2">
+                        <button id="btn-next-step" onclick="triggerNextStep()" class="w-full py-3.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black text-sm hover:from-amber-400 hover:to-amber-500 shadow-lg shadow-amber-500/20 active:scale-98 transition flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-play"></i> <span id="btn-step-text">1단계 실행: 중성자 1개 포획</span>
+                        </button>
+                        <div class="flex gap-2">
+                            <button onclick="autoPlaySim()" id="btn-autoplay" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-200 border border-slate-700 transition flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-rotate-right"></i> 자동 진행
+                            </button>
+                            <button onclick="resetSim()" class="py-2.5 px-4 rounded-xl bg-slate-800 hover:bg-slate-700 text-xs font-bold text-slate-400 transition">
+                                <i class="fa-solid fa-arrows-rotate"></i> 초기화
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Live Physics Reaction Log Box -->
+                    <div class="bg-slate-950 p-4 rounded-xl border border-slate-800 h-44 overflow-y-auto flex flex-col justify-between text-xs">
+                        <div class="text-[10px] uppercase font-bold text-slate-500 mb-1 flex items-center justify-between">
+                            <span class="flex items-center gap-1.5">
+                                <span class="w-2 h-2 rounded-full bg-green-500 animate-ping"></span> 원자핵 실시간 포획/붕괴 로그
+                            </span>
+                            <span id="log-step-counter" class="text-amber-400 font-mono">1 / 6 단계</span>
+                        </div>
+                        <p id="story-log" class="text-amber-200 font-medium leading-relaxed bg-amber-950/30 p-3 rounded-lg border border-amber-500/20 text-xs my-auto">
+                            초기 상태: 철-56(Fe) 원자핵입니다. 포획할 외부 중성자의 유입을 기다리고 있습니다.
+                        </p>
+                        <div id="limit-note" class="text-[11px] text-slate-400 border-t border-slate-800 pt-1.5 mt-1">
+                            💡 현재 탐구 과정: s-과정 진행 중
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Element Limits Dedicated Section (Kept at the bottom as requested) -->
+    <section id="limits" class="py-10 px-4 max-w-6xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-8 border border-amber-500/30 bg-gradient-to-b from-slate-900 via-slate-900/90 to-slate-950">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <span class="text-xs font-bold text-amber-400 uppercase tracking-widest">Synthesis Limits & Natural Boundaries</span>
+                <h3 class="text-2xl sm:text-3xl font-black text-white mt-1">🌌 각 과정별 최종 생성 원소 한계선</h3>
+                <p class="text-xs sm:text-sm text-slate-400 mt-2 leading-relaxed">
+                    s-과정과 r-과정은 물리적 반응 속도의 차이로 인해 우주에서 만들 수 있는 원소의 최대 한계가 서로 다릅니다.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- s-process limit box -->
+                <div class="bg-slate-950/80 p-5 rounded-2xl border border-amber-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-amber-500/20 text-amber-400 font-black flex items-center justify-center text-lg">
+                                Bi
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-amber-400 text-sm">s-과정의 최종 한계: 비스무트(Bi, 83번)</h4>
+                                <p class="text-[11px] text-slate-400">납(Pb, 82번) 및 비스무트(Bi, 83번)까지 생성</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed bg-slate-900 p-3 rounded-xl border border-slate-800">
+                            <strong>한계 발생 이유:</strong><br>
+                            s-과정으로 비스무트-209(Bi-209) 원자핵이 중성자를 받아 더 무거워지면, 원자핵이 알파 입자(수소/헬륨 핵)를 즉시 내뿜는 <strong>알파 붕괴(Alpha Decay)</strong>를 일으켜 다시 납(Pb)이나 폴로늄(Po) 단계로 되돌아옵니다. 따라서 느린 s-과정으로는 83번 비스무트의 벽을 넘을 수 없습니다.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-amber-300/80 font-mono">
+                        🛑 s-과정 한계 원소: 비스무트-209 (Bi-209)
+                    </div>
+                </div>
+
+                <!-- r-process limit box -->
+                <div class="bg-slate-950/80 p-5 rounded-2xl border border-purple-500/30 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center space-x-3 mb-3">
+                            <div class="w-10 h-10 rounded-xl bg-purple-500/20 text-purple-400 font-black flex items-center justify-center text-lg">
+                                U
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-purple-400 text-sm">r-과정의 최종 한계: 우라늄(U, 92번) 이상</h4>
+                                <p class="text-[11px] text-slate-400">우라늄(U, 92번), 플루토늄(Pu, 94번) 및 초우라늄 원소</p>
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-300 leading-relaxed bg-slate-900 p-3 rounded-xl border border-slate-800">
+                            <strong>한계 발생 이유:</strong><br>
+                            초신성 폭발의 극단적인 중성자 폭풍은 알파 붕괴 한계를 단숨에 돌파하여 자연계에 존재하는 가장 무거운 원소인 <strong>우라늄(U-238)</strong>까지 일거에 만들어냅니다. 우라늄보다 더 무거운 원소들도 일부 만들어지지만, 핵자발분열(Spontaneous Fission)을 일으켜 자발적으로 깨어지게 됩니다.
+                        </p>
+                    </div>
+                    <div class="mt-4 pt-3 border-t border-slate-800 text-[11px] text-purple-300/80 font-mono">
+                        💥 r-과정 자연계 한계 원소: 우라늄-238 (U-238)
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-slate-800 py-6 text-center text-xs text-slate-500">
+        <p>✨ 누구나 쉽게 이해하는 천문물리학 가이드 | 철보다 무거운 원소의 생성 (s-과정 & r-과정)</p>
+    </footer>
+
+    <!-- Glossary / Physics Definition Modal -->
+    <div id="glossary-modal" class="fixed inset-0 bg-slate-950/80 backdrop-blur-md z-50 hidden flex items-center justify-center p-4">
+        <div class="glass-card max-w-lg w-full rounded-3xl p-6 border border-slate-700 relative animate-in fade-in zoom-in duration-200">
+            <button onclick="closeGlossaryModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white text-xl">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="flex items-center space-x-3 mb-4">
+                <div class="w-10 h-10 rounded-full bg-amber-500/20 text-amber-400 flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-book-bookmark"></i>
+                </div>
+                <h3 id="modal-title" class="text-xl font-bold text-white">물리학 용어 설명</h3>
+            </div>
+            <div id="modal-content" class="text-xs sm:text-sm text-slate-300 space-y-3 leading-relaxed">
+                <!-- Dynamic Content injected via JS -->
+            </div>
+            <button onclick="closeGlossaryModal()" class="mt-6 w-full py-2.5 bg-slate-800 hover:bg-slate-700 text-white rounded-xl text-xs font-bold transition">
+                확인 및 닫기
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Physics Terms Glossary Data
+        const glossaryData = {
+            'beta': {
+                title: '📌 베타 붕괴 (Beta Decay)',
+                desc: '원자핵 내부의 <strong>중성자가 양성자로 변하면서 전자(베타선)와 중성미자를 방출</strong>하는 핵반응 현상입니다. 이로 인해 양성자수가 1개 늘어나 원자번호가 1 증가하여 완전히 새로운 원소로 변환됩니다.'
+            },
+            'neutron': {
+                title: '📌 중성자 포획 (Neutron Capture)',
+                desc: '양성자와 달리 <strong>전하가 없는(0) 중성자</strong>가 전자기적 반발력 없이 원자핵 내부로 흡수되는 반응입니다. 중성자가 흡수되면 우선 질량수가 증가하여 동위원소가 됩니다.'
+            },
+            'redgiant': {
+                title: '📌 적색거성 (Red Giant)',
+                desc: '태양과 비슷한 질량을 가진 별이 수명이 다할 무렵 거대하게 부풀어 오르는 단계입니다. 내부 반응 과정에서 완만하게 중성자가 방출되어 <strong>s-과정</strong>이 일어납니다.'
+            },
+            'supernova': {
+                title: '📌 초신성 폭발 (Supernova)',
+                desc: '질량이 매우 큰 별의 일생 마지막 순간 발생하는 거대한 우주 폭발입니다. 엄청난 양의 중성자가 수 초 만에 폭풍처럼 방출되어 <strong>r-과정</strong>이 진행됩니다.'
+            }
+        };
+
+        let currentMode = 's'; // 's' or 'r'
+        let stepIndex = 0;
+
+        // Expanded 6-step s-process sequence
+        const sSteps = [
+            {
+                name: '철-56 (Fe-56)',
+                symbol: 'Fe',
+                proton: 26,
+                neutron: 30,
+                status: '안정적인 씨앗 원자핵',
+                btnText: '1단계 실행: 중성자 1개 완만하게 포획',
+                story: '철-56 원자핵입니다. 적색거성 내부에서 완만하게 생성된 외부 중성자 1개를 흡수할 준비를 합니다.',
+                badge: '🌌 적색거성 내부 (s-과정)',
+                limitText: '💡 씨앗 원자핵: 철-56 (Fe-56)',
+                auraColor: 'rgba(245, 158, 11, 0.2)',
+                action: 'add_neutron'
+            },
+            {
+                name: '철-57 (Fe-57)',
+                symbol: 'Fe',
+                proton: 26,
+                neutron: 31,
+                status: '중성자 1개 포획 완료 (동위원소)',
+                btnText: '2단계 실행: 원자핵 내부 베타 붕괴 발생',
+                story: '중성자 1개를 흡수하여 철-57 동위원소가 되었습니다. 다음 중성자가 올 때까지 시간이 수십 년 이상 남았으므로, 먼저 베타 붕괴가 진행됩니다.',
+                badge: '🌌 적색거성 내부 (s-과정)',
+                limitText: '💡 질량수 +1 증가 (중성자 포획)',
+                auraColor: 'rgba(59, 130, 246, 0.3)',
+                action: 'beta_decay'
+            },
+            {
+                name: '코발트-57 (Co-57)',
+                symbol: 'Co',
+                proton: 27,
+                neutron: 30,
+                status: '베타 붕괴 완료 (원자번호 27번)',
+                btnText: '3단계 실행: 두 번째 중성자 포획',
+                story: '원자핵 내부의 중성자 하나가 전자를 내뿜고 양성자로 대변신했습니다! 양성자수가 26개에서 27개로 늘어나 코발트(Co) 원소가 되었습니다.',
+                badge: '🌌 적색거성 내부 (s-과정)',
+                limitText: '💡 원자번호 +1 상승 (코발트 변신)',
+                auraColor: 'rgba(236, 72, 153, 0.4)',
+                action: 'add_neutron'
+            },
+            {
+                name: '코발트-58 (Co-58)',
+                symbol: 'Co',
+                proton: 27,
+                neutron: 31,
+                status: '연속 중성자 포획',
+                btnText: '4단계 실행: 원자핵 내부 추가 베타 붕괴',
+                story: '코발트-57 원자핵이 수십 년 뒤 또 다른 중성자 1개를 포획하여 코발트-58이 되었습니다. 곧바로 다시 내부 베타 붕괴를 준비합니다.',
+                badge: '🌌 적색거성 내부 (s-과정)',
+                limitText: '💡 천천히 반응이 누적되는 과정',
+                auraColor: 'rgba(59, 130, 246, 0.3)',
+                action: 'beta_decay'
+            },
+            {
+                name: '니켈-58 (Ni-58)',
+                symbol: 'Ni',
+                proton: 28,
+                neutron: 30,
+                status: '원자번호 28번 니켈 합성',
+                btnText: '5단계 실행: 수천 년간의 무거운 중원소 누적',
+                story: '내부 중성자가 양성자로 변신하며 원자번호 28번 니켈(Ni)이 되었습니다. 이 과정이 수천 년간 차근차근 되풀이되어 스트론튬, 바륨, 납 등이 만들어집니다.',
+                badge: '🌌 적색거성 내부 (s-과정)',
+                limitText: '💡 원자번호 +1 상승 (니켈 변신)',
+                auraColor: 'rgba(139, 92, 246, 0.4)',
+                action: 'super_transform'
+            },
+            {
+                name: '납-208 / 비스무트-209',
+                symbol: 'Bi',
+                proton: 83,
+                neutron: 126,
+                status: 's-과정의 최종 생성 한계선 도달!',
+                btnText: '처음 단계부터 다시 관찰하기',
+                story: 's-과정으로 수천 년에 걸쳐 바륨, 납을 거쳐 최종 한계선인 비스무트-209(Bi, 83번)까지 만들어졌습니다! 비스무트보다 무거운 원소는 알파 붕괴를 일으켜 s-과정으로는 더 올라갈 수 없습니다.',
+                badge: '🛑 s-과정 최종 한계 도달',
+                limitText: '🛑 s-과정 생성 한계: 비스무트(83번)',
+                auraColor: 'rgba(245, 158, 11, 0.6)',
+                action: 'final_limit'
+            }
+        ];
+
+        // Expanded 6-step r-process sequence
+        const rSteps = [
+            {
+                name: '철-56 (Fe-56)',
+                symbol: 'Fe',
+                proton: 26,
+                neutron: 30,
+                status: '초신성 대폭발 직전',
+                btnText: '1단계 실행: 1차 중성자 폭풍 흡수',
+                story: '초신성 대폭발이 발생하였습니다! 수 초 만에 엄청난 밀도의 중성자 비가 원자핵으로 쏟아져 들어옵니다.',
+                badge: '💥 초신성 대폭발 현장 (r-과정)',
+                limitText: '💡 시작 원자핵: 철-56 (Fe-56)',
+                auraColor: 'rgba(239, 68, 68, 0.3)',
+                action: 'rapid_eat'
+            },
+            {
+                name: '철-68 (중성자 과다 원자핵)',
+                symbol: 'Fe',
+                proton: 26,
+                neutron: 42,
+                status: '1초 만에 중성자 12개 연달아 포획',
+                btnText: '2단계 실행: 2차 연속 중성자 폭풍 흡수',
+                story: '베타 붕괴가 일어날 틈도 없이 중성자 12개를 연속으로 흡수하여 지극히 불안정한 철-68 원자핵이 되었습니다.',
+                badge: '💥 초신성 대폭발 현장 (r-과정)',
+                limitText: '💡 폭풍 중성자 흡수 진행 중',
+                auraColor: 'rgba(59, 130, 246, 0.5)',
+                action: 'rapid_eat'
+            },
+            {
+                name: '철-76 (극도로 불안정한 초중성자핵)',
+                symbol: 'Fe?',
+                proton: 26,
+                neutron: 50,
+                status: '중성자 극한 상태 도달',
+                btnText: '3단계 실행: 연쇄 도미노 베타 붕괴 폭발',
+                story: '중성자가 한계치까지 차올랐습니다! 이제 폭발 열기가 식으면서 모여있던 중성자들이 무더기로 양성자로 연쇄 변신합니다.',
+                badge: '💥 초신성 대폭발 현장 (r-과정)',
+                limitText: '💡 중성자 과다 극한 상태',
+                auraColor: 'rgba(139, 92, 246, 0.6)',
+                action: 'beta_rapid'
+            },
+            {
+                name: '제논-132 (Xe-132)',
+                symbol: 'Xe',
+                proton: 54,
+                neutron: 78,
+                status: '연쇄 붕괴로 원자번호 급상승',
+                btnText: '4단계 실행: 귀금속 금(Au) 영역 도달',
+                story: '내부 중성자들이 연달아 양성자로 대변신하여 양성자수가 26개에서 54개로 급상승하며 제논(Xe)이 합성되었습니다.',
+                badge: '✨ 연쇄 베타 붕괴 진행 중',
+                limitText: '💡 양성자수 연속 대폭 증가',
+                auraColor: 'rgba(236, 72, 153, 0.5)',
+                action: 'super_transform'
+            },
+            {
+                name: '금-197 (Au-197)',
+                symbol: 'Au',
+                proton: 79,
+                neutron: 118,
+                status: '귀금속 금(Au) 단숨에 완성!',
+                btnText: '5단계 실행: 우라늄(U) 등 자연계 최중량 원소 도달',
+                story: 'r-과정의 폭발적인 연쇄 반응으로 순식간에 원자번호 79번인 금(Au) 원자핵이 우주 공간에 뿌려졌습니다!',
+                badge: '✨ 귀금속 황금 합성 완료',
+                limitText: '💡 원자번호 79번 금(Au) 합성',
+                auraColor: 'rgba(245, 158, 11, 0.7)',
+                action: 'super_transform'
+            },
+            {
+                name: '우라늄-238 (U-238)',
+                symbol: 'U',
+                proton: 92,
+                neutron: 146,
+                status: 'r-과정 자연계 최고 중원소 완성!',
+                btnText: '처음 단계부터 다시 관찰하기',
+                story: 'r-과정을 통해 우주 자연계에 존재하는 가장 무겁고 에너지가 큰 원소인 우라늄(U-238, 92번)과 토륨(Th)까지 한 번에 완성되었습니다!',
+                badge: '💥 r-과정 최고 중원소 달성',
+                limitText: '💥 r-과정 자연계 한계: 우라늄(92번)',
+                auraColor: 'rgba(168, 85, 247, 0.8)',
+                action: 'final_limit'
+            }
+        ];
+
+        // Render Nucleus Spheres ensuring ALL fit strictly inside the nucleus circle
+        function renderNucleus(protons, neutrons, auraColor, decayingIndex = -1) {
+            const container = document.getElementById('nucleus-container');
+            const aura = document.getElementById('nucleus-aura');
+            container.innerHTML = '';
+            
+            if (auraColor) {
+                aura.style.backgroundColor = auraColor;
+            }
+
+            // Target fixed particle count inside circle so spheres fit perfectly without overflow
+            const totalDisplay = 30;
+            const totalReal = protons + neutrons;
+            const ratioP = protons / totalReal;
+            const numP = Math.max(4, Math.round(totalDisplay * ratioP));
+            const numN = Math.max(4, totalDisplay - numP);
+
+            // Render Protons (Red/Pink Spheres)
+            for (let i = 0; i < numP; i++) {
+                const p = document.createElement('div');
+                p.className = 'w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-gradient-to-r from-red-500 to-pink-500 shadow-md transform hover:scale-125 transition duration-200 shrink-0';
+                p.title = '양성자 (Proton)';
+                container.appendChild(p);
+            }
+
+            // Render Neutrons (Blue Spheres)
+            for (let i = 0; i < numN; i++) {
+                const n = document.createElement('div');
+                // If this neutron is currently undergoing Beta decay transformation
+                if (decayingIndex >= 0 && i === 0) {
+                    n.className = 'w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-blue-400 shadow-md shrink-0 animate-particle-transform';
+                    n.title = '중성자 ➔ 양성자 변신 중!';
+                } else {
+                    n.className = 'w-3.5 h-3.5 sm:w-4 sm:h-4 rounded-full bg-gradient-to-r from-blue-400 to-indigo-500 shadow-md transform hover:scale-125 transition duration-200 shrink-0';
+                    n.title = '중성자 (Neutron)';
+                }
+                container.appendChild(n);
+            }
+        }
+
+        function updateSimUI() {
+            const steps = currentMode === 's' ? sSteps : rSteps;
+            const step = steps[stepIndex];
+
+            // Progress bar Fill
+            const fillPercent = ((stepIndex + 1) / steps.length) * 100;
+            document.getElementById('progress-bar-fill').style.width = `${fillPercent}%`;
+            document.getElementById('step-badge-indicator').innerText = `STEP ${stepIndex + 1} / ${steps.length}`;
+            document.getElementById('log-step-counter').innerText = `${stepIndex + 1} / ${steps.length} 단계`;
+
+            // Text Info updates
+            document.getElementById('env-badge').innerText = step.badge;
+            document.getElementById('atom-name').innerText = step.name;
+            document.getElementById('atom-symbol-badge').innerText = step.symbol;
+            document.getElementById('atom-status').innerText = step.status;
+            document.getElementById('count-proton').innerText = step.proton;
+            document.getElementById('count-neutron').innerText = step.neutron;
+            document.getElementById('count-mass').innerText = step.proton + step.neutron;
+            document.getElementById('btn-step-text').innerText = step.btnText;
+            document.getElementById('story-log').innerText = step.story;
+            document.getElementById('limit-note').innerText = step.limitText;
+
+            // Symbol badge dynamic gradient styling
+            const badgeEl = document.getElementById('atom-symbol-badge');
+            if (step.proton >= 79) {
+                badgeEl.className = 'w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-300 via-yellow-400 to-amber-500 text-slate-950 font-black text-2xl flex items-center justify-center shadow-xl ring-2 ring-amber-300 animate-pulse';
+            } else if (step.proton >= 50) {
+                badgeEl.className = 'w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-500 text-white font-black text-2xl flex items-center justify-center shadow-xl ring-2 ring-purple-300';
+            } else {
+                badgeEl.className = 'w-14 h-14 rounded-2xl bg-gradient-to-tr from-amber-500 to-amber-400 text-slate-950 font-black text-2xl flex items-center justify-center shadow-lg';
+            }
+
+            renderNucleus(step.proton, step.neutron, step.auraColor);
+        }
+
+        function triggerNextStep() {
+            const steps = currentMode === 's' ? sSteps : rSteps;
+            const currentStepData = steps[stepIndex];
+            
+            showToastMessage(currentStepData.status);
+
+            if (currentStepData.action === 'add_neutron') {
+                animateNeutronIn();
+            } else if (currentStepData.action === 'beta_decay') {
+                animateInNucleusDecay(currentStepData.proton, currentStepData.neutron, currentStepData.auraColor);
+            } else if (currentStepData.action === 'rapid_eat') {
+                animateRapidNeutrons();
+            } else if (currentStepData.action === 'beta_rapid' || currentStepData.action === 'super_transform') {
+                animateInNucleusDecay(currentStepData.proton, currentStepData.neutron, currentStepData.auraColor);
+                animateSuperTransform();
+            } else if (currentStepData.action === 'final_limit') {
+                animateSuperTransform();
+            }
+
+            stepIndex = (stepIndex + 1) % steps.length;
+            updateSimUI();
+        }
+
+        function showToastMessage(msg) {
+            const toast = document.getElementById('reaction-toast');
+            toast.innerText = msg;
+            toast.style.opacity = '1';
+            setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 1200);
+        }
+
+        function animateNeutronIn() {
+            const container = document.getElementById('nucleus-container');
+            container.classList.add('animate-neutron-impact');
+            setTimeout(() => container.classList.remove('animate-neutron-impact'), 500);
+
+            const fn = document.getElementById('flying-neutron');
+            fn.classList.remove('hidden');
+            fn.style.top = '-20px';
+            fn.style.left = '-20px';
+            
+            setTimeout(() => {
+                fn.style.top = '90px';
+                fn.style.left = '90px';
+            }, 50);
+
+            setTimeout(() => {
+                fn.classList.add('hidden');
+            }, 500);
+        }
+
+        // Distinct animation showing a neutron orb turning into a proton orb inside the nucleus circle
+        function animateInNucleusDecay(p, n, auraColor) {
+            renderNucleus(p, n, auraColor, 0); // trigger particle transformation on index 0
+            
+            const container = document.getElementById('nucleus-container');
+            container.classList.add('animate-flash-decay');
+            setTimeout(() => container.classList.remove('animate-flash-decay'), 700);
+
+            // Emit electron out of nucleus
+            const fe = document.getElementById('flying-electron');
+            fe.classList.remove('hidden');
+            fe.style.top = '90px';
+            fe.style.left = '90px';
+            
+            setTimeout(() => {
+                fe.style.top = '-30px';
+                fe.style.left = '210px';
+            }, 50);
+
+            setTimeout(() => {
+                fe.classList.add('hidden');
+            }, 700);
+        }
+
+        function animateRapidNeutrons() {
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => animateNeutronIn(), i * 120);
+            }
+        }
+
+        function animateSuperTransform() {
+            const container = document.getElementById('nucleus-container');
+            container.classList.add('animate-super-flash');
+            setTimeout(() => container.classList.remove('animate-super-flash'), 900);
+        }
+
+        function switchMode(mode) {
+            currentMode = mode;
+            stepIndex = 0;
+
+            const btnS = document.getElementById('btn-mode-s');
+            const btnR = document.getElementById('btn-mode-r');
+            const title = document.getElementById('sim-title');
+            const desc = document.getElementById('sim-description');
+
+            if (mode === 's') {
+                btnS.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-amber-500 text-slate-950 shadow';
+                btnR.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition flex items-center gap-2';
+                title.innerHTML = '<i class="fa-solid fa-clock"></i> s-과정 (Slow Process)';
+                desc.innerHTML = '중성자 밀도가 낮아 원자핵이 중성자를 하나씩 천천히 포획합니다. 다음 중성자가 들어오기 전 베타 붕괴가 먼저 일어날 시간이 충분합니다.';
+            } else {
+                btnR.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 bg-purple-500 text-white shadow';
+                btnS.className = 'px-4 py-2 rounded-xl text-xs sm:text-sm font-bold text-slate-400 hover:text-white transition flex items-center gap-2';
+                title.innerHTML = '<i class="fa-solid fa-bolt"></i> r-과정 (Rapid Process)';
+                desc.innerHTML = '초신성 폭발 등 극초고밀도 환경에서 진행됩니다. 베타 붕괴보다 훨씬 빠른 속도로 수십 개의 중성자를 연달아 폭풍 포획합니다.';
+            }
+
+            updateSimUI();
+        }
+
+        function resetSim() {
+            stepIndex = 0;
+            updateSimUI();
+        }
+
+        let autoTimer = null;
+        function autoPlaySim() {
+            if (autoTimer) {
+                clearInterval(autoTimer);
+                autoTimer = null;
+                document.getElementById('btn-autoplay').classList.remove('bg-amber-500/30', 'text-amber-300');
+            } else {
+                triggerNextStep();
+                autoTimer = setInterval(() => {
+                    triggerNextStep();
+                }, 2200);
+                document.getElementById('btn-autoplay').classList.add('bg-amber-500/30', 'text-amber-300');
+            }
+        }
+
+        function openGlossary(key) {
+            const item = glossaryData[key];
+            if (!item) return;
+            document.getElementById('modal-title').innerHTML = item.title;
+            document.getElementById('modal-content').innerHTML = item.desc;
+            document.getElementById('glossary-modal').classList.remove('hidden');
+        }
+
+        function openGlossaryModal() {
+            openGlossary('beta');
+        }
+
+        function closeGlossaryModal() {
+            document.getElementById('glossary-modal').classList.add('hidden');
+        }
+
+        // Initialize on Window Load
+        window.onload = function() {
+            updateSimUI();
+        };
+    </script>
+</body>
+</html>
